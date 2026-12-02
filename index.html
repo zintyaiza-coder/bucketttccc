@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartu Buket Bunga Spesial Untukmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Latar Langit Malam, Pegunungan & Kunang-kunang -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Petunjuk Interaktif -->
+  <div class="guide-pill" id="guidePill">
+    <span class="pulse-dot"></span>
+    <span id="guideText">Klik pita atau kertas buket untuk membuka lipatan ✨</span>
+  </div>
+
+  <!-- Wadah Utama Buket 3D -->
+  <main class="stage">
+    <div class="bouquet-card" id="bouquetCard">
+      
+      <!-- Lapisan Belakang Kerucut Kertas -->
+      <div class="cone-back"></div>
+
+      <!-- Canvas Bunga-bunga Hidup (Mekar, Bergoyang, Berlapis) -->
+      <canvas id="flowerCanvas" width="760" height="620"></canvas>
+
+      <!-- Sayap Kertas Kiri (Lipatan Luar & Isi Surat Dalam) -->
+      <div class="flap flap-left" id="flapLeft">
+        <div class="flap-face flap-front">
+          <div class="paper-texture"></div>
+          <div class="gold-trim"></div>
+        </div>
+        <div class="flap-face flap-inside">
+          <div class="letter-box">
+            <h3 contenteditable="true" spellcheck="false">Untuk Kamu,</h3>
+            <p contenteditable="true" spellcheck="false">
+              Di antara banyaknya hal indah di dunia ini, kehadiranmu selalu jadi bagian yang paling hangat.
+              <br><br>
+              Semoga setiap langkahmu selalu mekar dan bercahaya seperti bunga-bunga di dalam buket ini.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sayap Kertas Kanan (Lipatan Luar & Isi Surat Dalam) -->
+      <div class="flap flap-right" id="flapRight">
+        <div class="flap-face flap-front">
+          <div class="paper-texture"></div>
+          <div class="gold-trim"></div>
+        </div>
+        <div class="flap-face flap-inside">
+          <div class="letter-box">
+            <p contenteditable="true" spellcheck="false">
+              Terima kasih sudah bertahan sejauh ini dan tetap jadi versi terbaik dari dirimu sendiri.
+              <br><br>
+              Jangan lupa bahagia hari ini dan seterusnya ya! ✨
+            </p>
+            <span class="signature" contenteditable="true" spellcheck="false">— Dari seseorang yang selalu mendukungmu</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kerucut Depan & Pita Pengikat -->
+      <div class="cone-front">
+        <div class="gold-trim-bottom"></div>
+      </div>
+
+      <!-- Pita Sutra + Petunjuk Klik -->
+      <button class="ribbon-knot" id="ribbonBtn" aria-label="Buka Buket">
+        <span class="ribbon-loop left"></span>
+        <span class="ribbon-loop right"></span>
+        <span class="ribbon-center">🎀</span>
+        <span class="tap-hint" id="tapHint">👆 Ketuk di sini</span>
+      </button>
+
+    </div>
+  </main>
+
+  <!-- Kontrol Bawah Minimalis -->
+  <div class="controls" id="controls">
+    <button id="toggleBouquetBtn">🌸 Buka Buket</button>
+    <button id="bloomBurstBtn" class="hidden">✨ Tabur Kelopak</button>
+    <button id="audioToggleBtn" class="hidden">🎵 Musik: Putar</button>
+  </div>
+
+  <!-- 1 Lagu di Ending (Ganti src dengan file mp3 lokalmu, misal: 'lagu-ending.mp3') -->
+  <audio id="endingSong" loop preload="auto">
+    <source src="lagu-ending.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
